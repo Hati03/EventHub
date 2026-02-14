@@ -3,8 +3,6 @@ using EventHub.Domain;
 using EventHub.Infrastructure;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
-using EventHub.Application.Interfaces;
-using EventHub.Domain;
 
 namespace EventHub.Infrastructure.Repositories
 {
@@ -20,10 +18,16 @@ namespace EventHub.Infrastructure.Repositories
             _users = mongoDatabase.GetCollection<User>("Users");
         }
 
-        public async Task CreateAsync(User user) =>
+        // Метод 1: Създаване на потребител
+        public async Task CreateAsync(User user)
+        {
             await _users.InsertOneAsync(user);
+        }
 
-        public async Task<User?> GetByIdAsync(Guid id) =>
-            await _users.Find(x => x.Id == id).FirstOrDefaultAsync();
+        // Метод 2: Намиране по ID
+        public async Task<User?> GetByIdAsync(Guid id)
+        {
+            return await _users.Find(x => x.Id == id).FirstOrDefaultAsync();
+        }
     }
 }
